@@ -9,9 +9,10 @@ const image = document.querySelector('#lightbox-image');
 const title = document.querySelector('#lightbox-title');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let current = 0;
-let paused = reducedMotion.matches;
+let paused = false;
 let hovering = false;
 let focused = false;
+let playbackOverride = false;
 let timer;
 let touchStart;
 
@@ -20,7 +21,7 @@ function schedule() {
   progress.classList.remove('running');
   pauseButton.textContent = paused ? 'Play' : 'Pause';
   pauseButton.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
-  if (paused || hovering || focused || document.hidden || lightbox.open) return;
+  if (paused || ((hovering || focused) && !playbackOverride) || document.hidden || lightbox.open) return;
   void progress.offsetWidth;
   progress.classList.add('running');
   timer = window.setTimeout(() => show(current + 1, false), 7000);
@@ -41,12 +42,16 @@ function show(index, announce = true) {
 selectors.forEach((button, i) => button.addEventListener('click', () => show(i)));
 document.querySelector('#slide-prev').addEventListener('click', () => show(current - 1));
 document.querySelector('#slide-next').addEventListener('click', () => show(current + 1));
-pauseButton.addEventListener('click', () => { paused = !paused; schedule(); });
+pauseButton.addEventListener('click', () => {
+  paused = !paused;
+  playbackOverride = !paused;
+  schedule();
+});
 showcase.addEventListener('mouseenter', () => { hovering = true; schedule(); });
-showcase.addEventListener('mouseleave', () => { hovering = false; schedule(); });
+showcase.addEventListener('mouseleave', () => { hovering = false; if (!focused) playbackOverride = false; schedule(); });
 showcase.addEventListener('focusin', () => { focused = true; schedule(); });
 showcase.addEventListener('focusout', (event) => {
-  if (!showcase.contains(event.relatedTarget)) { focused = false; schedule(); }
+  if (!showcase.contains(event.relatedTarget)) { focused = false; if (!hovering) playbackOverride = false; schedule(); }
 });
 showcase.addEventListener('keydown', (event) => {
   if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
@@ -62,7 +67,7 @@ showcase.addEventListener('touchend', (event) => {
   touchStart = undefined;
 }, { passive: true });
 document.addEventListener('visibilitychange', schedule);
-reducedMotion.addEventListener('change', () => { paused = reducedMotion.matches; schedule(); });
+reducedMotion.addEventListener('change', schedule);
 
 document.querySelectorAll('.slide-image-button').forEach((button) => {
   button.addEventListener('click', () => {
