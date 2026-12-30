@@ -73,12 +73,43 @@
       <div class="shell">
         <p class="section-kicker">02 / GALLERY</p>
         <h2 id="gallery-title">Inside DELTA CLIP.</h2>
-        <p class="section-lead">Explore the interface. Screenshots use sample data.</p>
-        <div class="gallery-grid">
-          <figure class="gallery-card"><button type="button" class="image-button" data-image="library.png" data-title="Clip library"><img src="library.png" alt="DELTA CLIP library interface" loading="lazy"></button><figcaption>Clip library</figcaption></figure>
-          <figure class="gallery-card"><button type="button" class="image-button" data-image="settings.png" data-title="Settings"><img src="settings.png" alt="DELTA CLIP settings interface" loading="lazy"></button><figcaption>Settings</figcaption></figure>
-          <figure class="gallery-card wide"><button type="button" class="image-button" data-image="player.png" data-title="Built-in player"><img src="player.png" alt="DELTA CLIP player with a trim timeline and sample video" loading="lazy"></button><figcaption>Built-in player</figcaption></figure>
+        <p class="section-lead">Explore the full interface. Select any preview to enlarge it.</p>
+        <div class="showcase" role="region" aria-roledescription="carousel" aria-label="DELTA CLIP interface gallery" tabindex="0">
+          <div class="showcase-stage">
+            <figure class="showcase-slide" data-slide="0" aria-label="1 of 4, Record">
+              <figcaption class="slide-copy"><span class="slide-index">01 / 04</span><h3>Record</h3><p>Keep instant replay ready, adjust audio and save a moment with one hotkey.</p></figcaption>
+              <button type="button" class="slide-image-button" data-image="record.png" data-title="Record"><img src="record.png" alt="Full DELTA CLIP Record screen" loading="lazy"></button>
+            </figure>
+            <figure class="showcase-slide" data-slide="1" aria-label="2 of 4, Clip library" hidden>
+              <figcaption class="slide-copy"><span class="slide-index">02 / 04</span><h3>Clip library</h3><p>Find, organize and favorite saved clips in one place.</p></figcaption>
+              <button type="button" class="slide-image-button" data-image="library.png" data-title="Clip library"><img src="library.png" alt="Full DELTA CLIP library screen" loading="lazy"></button>
+            </figure>
+            <figure class="showcase-slide" data-slide="2" aria-label="3 of 4, Settings" hidden>
+              <figcaption class="slide-copy"><span class="slide-index">03 / 04</span><h3>Settings</h3><p>Customize replay length, hotkeys, audio and the app’s appearance.</p></figcaption>
+              <button type="button" class="slide-image-button" data-image="settings.png" data-title="Settings"><img src="settings.png" alt="Full DELTA CLIP settings screen" loading="lazy"></button>
+            </figure>
+            <figure class="showcase-slide" data-slide="3" aria-label="4 of 4, Built-in player" hidden>
+              <figcaption class="slide-copy"><span class="slide-index">04 / 04</span><h3>Built-in player</h3><p>Review and trim your footage on the timeline. Preview uses Red Eclipse gameplay.</p><small class="image-credit">Gameplay by <a href="https://commons.wikimedia.org/wiki/File:Red_Eclipse_v2.0.0_Screenshot.png">TucanHolmes</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · composited</small></figcaption>
+              <button type="button" class="slide-image-button" data-image="player-fps.png" data-title="Built-in player"><img src="player-fps.png" alt="Full DELTA CLIP player preview with Red Eclipse gameplay" loading="lazy"></button>
+            </figure>
+          </div>
+          <div class="showcase-controls">
+            <div class="slide-select" aria-label="Choose a preview">
+              <button type="button" data-select="0" aria-current="true">Record</button>
+              <button type="button" data-select="1">Library</button>
+              <button type="button" data-select="2">Settings</button>
+              <button type="button" data-select="3">Player</button>
+            </div>
+            <div class="slide-actions">
+              <button type="button" id="slide-prev" aria-label="Previous preview">←</button>
+              <button type="button" id="slide-next" aria-label="Next preview">→</button>
+              <button type="button" id="slide-pause" aria-label="Pause slideshow">Pause</button>
+            </div>
+          </div>
+          <div class="slide-progress" aria-hidden="true"><span></span></div>
+          <p class="sr-only" id="slide-status" aria-live="polite"></p>
         </div>
+        <p class="note">Interface previews use sample data. The player composite is shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
       </div>
     </section>
     <section class="section install" id="install" aria-labelledby="install-title">
