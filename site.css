@@ -178,7 +178,7 @@ dialog::backdrop { background: #000c; }
   .brand img { width: 31px; height: 31px; }
   nav { gap: 10px; }
   nav a { font-size: 12px; }
-  nav a:nth-child(3) { display: none; }
+  nav a:nth-child(1) { display: none; }
   nav .repo-link { padding: 6px 8px; }
   .hero-grid { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
   .hero-copy { padding: 45px 0 0; }
