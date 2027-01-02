@@ -146,6 +146,8 @@ h3 { font-size: 20px; letter-spacing: -.025em; margin-bottom: 6px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .install-panel { background: linear-gradient(115deg, #252c1d, #1b1e21 65%); border: 1px solid #414a33; border-radius: 16px; padding: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
 .install-panel .section-lead { margin-bottom: 0; }
+.discord-panel { align-items: center; }
+.discord-panel .section-lead strong { color: var(--text); }
 .install-steps ol { margin: 0 0 18px; padding-left: 22px; color: var(--muted); }
 .install-steps li { margin-bottom: 6px; }
 .install-steps li::marker { color: var(--lime); font-weight: 700; }

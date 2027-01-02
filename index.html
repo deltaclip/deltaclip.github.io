@@ -56,22 +56,39 @@
         </div>
       </div>
     </section>
+    <section class="section" id="discord" aria-labelledby="discord-title">
+      <div class="shell">
+        <div class="install-panel discord-panel">
+          <div>
+            <p class="section-kicker">01 / DISCORD WITHOUT NITRO</p>
+            <h2 id="discord-title">Clip it. Shrink it. Paste it.</h2>
+            <p class="section-lead">A big replay is over Discord&rsquo;s free upload limit, and Nitro is not the only way in. From any clip, <strong>Share &rarr; Discord Compress</strong> shrinks a copy to about 20&nbsp;MB (10 or 50&nbsp;MB if you prefer), copies it to your clipboard, and you just press <strong>Ctrl+V</strong> in Discord. The original clip stays full quality.</p>
+            <p class="note">Compression adapts bitrate and resolution to your target size, and retries smaller if the first pass overshoots.</p>
+          </div>
+          <button type="button" class="slide-image-button" data-image="discord-compress.png" data-title="Share clip — Discord Compress"><img src="discord-compress.png" alt="DELTA CLIP Share Clip dialog: Discord Compress at about 20 MB with 10M, 20M and 50M size choices, next to Copy Original at full quality" loading="lazy"></button>
+        </div>
+      </div>
+    </section>
     <section class="section features" id="features" aria-labelledby="features-title">
       <div class="shell">
-        <p class="section-kicker">01 / FEATURES</p>
+        <p class="section-kicker">02 / FEATURES</p>
         <h2 id="features-title">Your clips, ready when you are.</h2>
         <p class="section-lead">From a quick replay to a full recording, keep the moments that matter.</p>
         <div class="feature-grid">
-          <article class="feature-card"><span class="feature-icon" aria-hidden="true">↺</span><h3>Instant replay</h3><p>Save the last 15 seconds to 30 minutes with a configurable hotkey.</p></article>
-          <article class="feature-card"><span class="feature-icon" aria-hidden="true">◉</span><h3>Screen recording</h3><p>Start and stop a recording any time. Choose GPU or CPU encoding.</p></article>
-          <article class="feature-card"><span class="feature-icon" aria-hidden="true">♫</span><h3>Audio capture</h3><p>Record system sound and microphone audio, with optional separate tracks.</p></article>
-          <article class="feature-card"><span class="feature-icon" aria-hidden="true">▤</span><h3>Clip library</h3><p>Browse, favorite and trim clips in the built-in player. Compress clips for sharing.</p></article>
+          <article class="feature-card"><span class="feature-icon" aria-hidden="true">↺</span><h3>Instant replay, no re-encoding</h3><p>Save the last 15 seconds to 30 minutes with a configurable hotkey. The buffer already holds compressed packets, so saving a clip just copies them into an MP4 — instant, with no second encode.</p></article>
+          <article class="feature-card"><span class="feature-icon" aria-hidden="true">◉</span><h3>GPU screen recording</h3><p>Desktop Duplication capture feeds a hardware H.264 encoder (with a CPU fallback), up to 360 fps / 150 Mbps. Start and stop a recording any time.</p></article>
+          <article class="feature-card"><span class="feature-icon" aria-hidden="true">♫</span><h3>Audio, per source</h3><p>System sound and microphone, on separate tracks if you want — or even one track per app, like Discord alone.</p></article>
+          <article class="feature-card"><span class="feature-icon" aria-hidden="true">▤</span><h3>Clip library &amp; sharing</h3><p>Browse, favorite, rename and multi-select clips. Trim, snapshot and change speed in the built-in player, then compress a clip to ~10–20 MB so it uploads to Discord without Nitro, and paste it with Ctrl+V — the original stays full quality.</p></article>
+          <article class="feature-card"><span class="feature-icon" aria-hidden="true">⚙</span><h3>Game-aware automation</h3><p>Run the replay buffer only while a game is running (known titles, Steam/Epic/Xbox folders, or your own .exe list), and auto-delete the oldest clips when the folder gets too big — favorites are never touched.</p></article>
+          <article class="feature-card"><span class="feature-icon" aria-hidden="true">↯</span><h3>Lightweight, tray-first</h3><p>Written in Rust, it lives in the tray and only opens a window when you ask. No admin rights to install, and the UI even estimates the buffer's RAM before you commit to it.</p></article>
+          <article class="feature-card"><span class="feature-icon" aria-hidden="true">✓</span><h3>Verified updates</h3><p>Update checks verify the installer's SHA-256 checksum against GitHub before installing, save any recording in progress, and keep your clips and settings.</p></article>
+          <article class="feature-card"><span class="feature-icon" aria-hidden="true">✦</span><h3>Fully yours</h3><p>Custom hotkeys, light/dark themes with a custom accent colour, per-monitor capture, stretched-resolution handling, and optional start-with-Windows.</p></article>
         </div>
       </div>
     </section>
     <section class="section gallery" id="gallery" aria-labelledby="gallery-title">
       <div class="shell">
-        <p class="section-kicker">02 / GALLERY</p>
+        <p class="section-kicker">03 / GALLERY</p>
         <h2 id="gallery-title">Inside DELTA CLIP.</h2>
         <p class="section-lead">Explore the full interface. Select any preview to enlarge it.</p>
         <div class="showcase" role="region" aria-roledescription="carousel" aria-label="DELTA CLIP interface gallery" tabindex="0">
@@ -114,7 +131,7 @@
     </section>
     <section class="section install" id="install" aria-labelledby="install-title">
       <div class="shell install-panel">
-        <div><p class="section-kicker">03 / INSTALL</p><h2 id="install-title">Get DELTA CLIP.</h2><p class="section-lead">Download the latest Windows installer from GitHub Releases.</p></div>
+        <div><p class="section-kicker">04 / INSTALL</p><h2 id="install-title">Get DELTA CLIP.</h2><p class="section-lead">Download the latest Windows installer from GitHub Releases.</p></div>
         <div class="install-steps"><ol><li>Open the latest release.</li><li>Download <strong>DELTA-CLIP-Setup.exe</strong> and run it.</li><li>Open DELTA CLIP and use <strong>Alt + F10</strong> to save a replay.</li></ol>
           <a class="button primary" href="https://github.com/deltta0x/delta-clip/releases/latest">Open latest release <span aria-hidden="true">↗</span></a>
           <p class="note">The installer is in French and is currently unsigned. The app uses Microsoft Edge WebView2.</p>
